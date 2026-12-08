@@ -7,7 +7,7 @@
 using namespace std;
 
 int main() {
-    cout << "Задание 2: вывод через <<" << endl;
+    cout << "=== Задание 2: вывод через << ===" << endl;
     DynamicArray<int> a(3);
     a.set(0, 1);
     a.set(1, 2);
@@ -16,7 +16,7 @@ int main() {
 
     DynamicArray<double> d(3);
     d.set(0, 1.5);
-    d.set(1, 250.75);
+    d.set(1, 250.75);  
     d.set(2, -3.25);
     cout << "Массив double: " << d << endl;
 
@@ -25,21 +25,22 @@ int main() {
     s.set(1, "мир");
     cout << "Массив string: " << s << endl;
 
-    cout << endl << "Задание 1: проверка значений только для целых типов" << endl;
+    cout << endl << "=== Задание 1: проверка значений только для целых типов ===" << endl;
 
     try {
-        a.set(0, 500);
+        a.set(0, 500);  
     } catch (const invalid_argument& e) {
         cout << "int: поймано invalid_argument: " << e.what() << endl;
     }
 
-    d.set(0, 500.5);
+    d.set(0, 500.5); 
     cout << "double: значение 500.5 записалось без ошибки: " << d << endl;
 
-    s.push_back("любая строка");
+    s.push_back("любая строка");  
     cout << "string: строка добавилась без ошибки: " << s << endl;
 
-    cout << endl << "Задание 3: расстояние между массивами" << endl;
+    
+    cout << endl << "=== Задание 3: расстояние между массивами ===" << endl;
 
     DynamicArray<int> p(3);
     p.set(0, 0);
@@ -50,7 +51,7 @@ int main() {
     q.set(1, 4);
     q.set(2, 0);
     cout << "p = " << p << ", q = " << q << endl;
-    cout << "Расстояние между p и q (int): " << p.distance(q) << endl;
+    cout << "Расстояние между p и q (int): " << p.distance(q) << endl;  // 5
 
     DynamicArray<double> d1(2);
     d1.set(0, 1.0);
@@ -59,7 +60,7 @@ int main() {
     d2.set(0, 4.0);
     d2.set(1, 5.0);
     cout << "d1 = " << d1 << ", d2 = " << d2 << endl;
-    cout << "Расстояние между d1 и d2 (double): " << d1.distance(d2) << endl;
+    cout << "Расстояние между d1 и d2 (double): " << d1.distance(d2) << endl;  // 5
 
     DynamicArray<int> shortArr(2);
     try {
