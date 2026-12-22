@@ -35,6 +35,9 @@ public:
 
     explicit DynamicArray(int size);
     DynamicArray(const DynamicArray& other);
+    DynamicArray(DynamicArray&& other) noexcept;
+    DynamicArray& operator=(const DynamicArray& other);
+    DynamicArray& operator=(DynamicArray&& other) noexcept;
     ~DynamicArray();
 
     int getSize() const;
