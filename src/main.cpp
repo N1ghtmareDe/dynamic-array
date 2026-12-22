@@ -1,80 +1,195 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
-#include <typeinfo>
 #include "../include/DynamicArray.h"
 
 using namespace std;
 
-int main() {
-    cout << "Задание 2: вывод через <<" << endl;
-    DynamicArray<int> a(3);
-    a.set(0, 1);
-    a.set(1, 2);
-    a.set(2, 3);
-    cout << "Массив int:    " << a << endl;
+void testIndexOperator() {
+    cout << "=== Задание 1: operator[] ===" << endl;
 
-    DynamicArray<double> d(3);
-    d.set(0, 1.5);
-    d.set(1, 250.75);
-    d.set(2, -3.25);
-    cout << "Массив double: " << d << endl;
+    DynamicArray<int> a(4);
+    a[0] = 10;
+    a[1] = 20;
+    a[2] = 30;
+    a[3] = 40;
+    cout << "После записи через []: " << a << endl;
+
+    a[1] = a[0];
+    cout << "a[1] = a[0]: " << a << endl;
+    cout << "Чтение a[2] = " << a[2] << endl;
+
+    a[0] += 5;
+    a[3] -= 15;
+    cout << "a[0] += 5, a[3] -= 15: " << a << endl;
+
+    try {
+        a[10] = 5;
+    } catch (const out_of_range& e) {
+        cout << "int, индекс 10: поймано out_of_range: " << e.what() << endl;
+    }
+
+    try {
+        a[0] = 500;
+    } catch (const invalid_argument& e) {
+        cout << "int, значение 500: поймано invalid_argument: " << e.what() << endl;
+    }
+
+    DynamicArray<double> d(2);
+    d[0] = 500.5;
+    d[1] = -250.25;
+    cout << "double без проверки диапазона: " << d << endl;
 
     DynamicArray<string> s(2);
-    s.set(0, "привет");
-    s.set(1, "мир");
-    cout << "Массив string: " << s << endl;
+    s[0] = "привет";
+    s[1] = "мир";
+    cout << "string: " << s[0] << " " << s[1] << endl;
 
-    cout << endl << "Задание 1: проверка значений только для целых типов" << endl;
-
+    const DynamicArray<int>& ca = a;
+    cout << "Константный массив, ca[1] = " << ca[1] << endl;
     try {
-        a.set(0, 500);
-    } catch (const invalid_argument& e) {
-        cout << "int: поймано invalid_argument: " << e.what() << endl;
+        cout << ca[9] << endl;
+    } catch (const out_of_range& e) {
+        cout << "Константный массив, индекс 9: поймано out_of_range: " << e.what() << endl;
     }
+    cout << endl;
+}
 
-    d.set(0, 500.5);
-    cout << "double: значение 500.5 записалось без ошибки: " << d << endl;
+void testComparison() {
+    cout << "=== Задание 2: operator== и operator!= ===" << endl;
+    cout << boolalpha;
 
-    s.push_back("любая строка");
-    cout << "string: строка добавилась без ошибки: " << s << endl;
-
-    cout << endl << "Задание 3: расстояние между массивами" << endl;
-
-    DynamicArray<int> p(3);
-    p.set(0, 0);
-    p.set(1, 0);
-    p.set(2, 0);
-    DynamicArray<int> q(3);
-    q.set(0, 3);
-    q.set(1, 4);
-    q.set(2, 0);
-    cout << "p = " << p << ", q = " << q << endl;
-    cout << "Расстояние между p и q (int): " << p.distance(q) << endl;
-
-    DynamicArray<double> d1(2);
-    d1.set(0, 1.0);
-    d1.set(1, 1.0);
-    DynamicArray<double> d2(2);
-    d2.set(0, 4.0);
-    d2.set(1, 5.0);
-    cout << "d1 = " << d1 << ", d2 = " << d2 << endl;
-    cout << "Расстояние между d1 и d2 (double): " << d1.distance(d2) << endl;
-
-    DynamicArray<int> shortArr(2);
-    try {
-        p.distance(shortArr);
-    } catch (const invalid_argument& e) {
-        cout << "Разные размеры: поймано invalid_argument: " << e.what() << endl;
+    DynamicArray<int> x(3);
+    DynamicArray<int> y(3);
+    for (int i = 0; i < 3; i++) {
+        x[i] = i + 1;
+        y[i] = i + 1;
     }
+    cout << "x = " << x << ", y = " << y << endl;
+    cout << "x == y: " << (x == y) << endl;
+    cout << "x != y: " << (x != y) << endl;
+
+    y[2] = 99;
+    cout << "y = " << y << endl;
+    cout << "x == y: " << (x == y) << endl;
+    cout << "x != y: " << (x != y) << endl;
+
+    DynamicArray<int> z(4);
+    for (int i = 0; i < 3; i++) {
+        z[i] = i + 1;
+    }
+    cout << "z = " << z << endl;
+    cout << "x == z (разные размеры): " << (x == z) << endl;
+    cout << "x != z (разные размеры): " << (x != z) << endl;
 
     DynamicArray<string> s1(2);
     DynamicArray<string> s2(2);
+    s1[0] = "a";
+    s2[0] = "a";
+    cout << "string, s1 == s2: " << (s1 == s2) << endl;
+    s2[1] = "b";
+    cout << "string, s1 == s2: " << (s1 == s2) << endl;
+    cout << noboolalpha << endl;
+}
+
+void testCompoundOperators() {
+    cout << "=== Задание 3: operator+= и operator-= ===" << endl;
+
+    DynamicArray<int> a(4);
+    DynamicArray<int> b(4);
+    for (int i = 0; i < 4; i++) {
+        a[i] = (i + 1) * 10;
+        b[i] = i + 1;
+    }
+    cout << "a = " << a << ", b = " << b << endl;
+    a += b;
+    cout << "a += b: " << a << endl;
+    a -= b;
+    cout << "a -= b: " << a << endl;
+
+    DynamicArray<int> shortArr(2);
+    shortArr[0] = 1;
+    shortArr[1] = 2;
+    a += shortArr;
+    cout << "a += {1, 2} (недостающие = 0): " << a << ", размер " << a.getSize() << endl;
+
+    DynamicArray<int> small(2);
+    small[0] = 5;
+    small[1] = 6;
+    small += a;
+    cout << "small += a (a длиннее, размер не растёт): " << small << ", размер " << small.getSize() << endl;
+
+    a += 5;
+    cout << "a += 5: " << a << endl;
+    a -= 3;
+    cout << "a -= 3: " << a << endl;
+
     try {
-        s1.distance(s2);
-    } catch (const bad_typeid& e) {
-        cout << "string: поймано bad_typeid (для нечисловых типов расстояние не считается)" << endl;
+        a += 500;
+    } catch (const invalid_argument& e) {
+        cout << "a += 500: поймано invalid_argument: " << e.what() << endl;
     }
 
+    DynamicArray<double> d(3);
+    d[0] = 1.5;
+    d[1] = 2.5;
+    d[2] = 3.5;
+    d += 0.25;
+    cout << "double, += 0.25: " << d << endl;
+    d -= 1000.0;
+    cout << "double, -= 1000: " << d << endl;
+    cout << endl;
+}
+
+void testIterators() {
+    cout << "=== Задание 4: итераторы begin() и end() ===" << endl;
+
+    DynamicArray<int> arr(5);
+    for (int i = 0; i < 5; i++) {
+        arr[i] = i * 10;
+    }
+
+    cout << "for (const auto& x : arr): ";
+    for (const auto& x : arr) {
+        cout << x << " ";
+    }
+    cout << endl;
+
+    for (auto& x : arr) {
+        x += 1;
+    }
+    cout << "После for (auto& x : arr) { x += 1; }: " << arr << endl;
+
+    const DynamicArray<int>& carr = arr;
+    cout << "Константный массив: ";
+    for (const auto& x : carr) {
+        cout << x << " ";
+    }
+    cout << endl;
+
+    DynamicArray<string> words(3);
+    words[0] = "один";
+    words[1] = "два";
+    words[2] = "три";
+    cout << "string: ";
+    for (const auto& w : words) {
+        cout << w << " ";
+    }
+    cout << endl;
+
+    DynamicArray<int> empty(0);
+    int count = 0;
+    for (const auto& x : empty) {
+        (void)x;
+        count++;
+    }
+    cout << "Пустой массив, итераций: " << count << endl;
+}
+
+int main() {
+    testIndexOperator();
+    testComparison();
+    testCompoundOperators();
+    testIterators();
     return 0;
 }
