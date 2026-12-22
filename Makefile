@@ -7,7 +7,11 @@ main: src/main.cpp src/DynamicArray.cpp include/DynamicArray.h
 run: main
 	./main
 
-clean:
-	rm -f main
+asan: src/main.cpp src/DynamicArray.cpp include/DynamicArray.h
+	$(CXX) $(CXXFLAGS) -fsanitize=address -g src/*.cpp -o main_asan
+	./main_asan
 
-.PHONY: run clean
+clean:
+	rm -f main main_asan
+
+.PHONY: run asan clean
